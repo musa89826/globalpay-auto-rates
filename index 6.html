@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalPay - Send Money to Pakistan | Independent Referral Service</title>
+<meta name="description" content="GlobalPay is an independent referral service. Check an estimated rate and choose a licensed provider to send money to Pakistan.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>.lang-btn.active{background:#059669;color:#fff}html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+<header class="bg-emerald-700 text-white p-4 sticky top-0 z-40 shadow">
+  <div class="max-w-4xl mx-auto flex justify-between items-center">
+    <div><div class="font-black text-xl leading-none">Global<span class="text-yellow-300">Pay</span></div><div class="text-xs opacity-80">Independent referral service</div></div>
+    <div class="flex gap-1 bg-emerald-800 p-1 rounded-full text-xs font-bold">
+      <button onclick="setLang('en')" id="btn-en" class="lang-btn active px-3 py-1 rounded-full">English</button>
+      <button onclick="setLang('ur')" id="btn-ur" class="lang-btn px-3 py-1 rounded-full">اردو</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto p-4 space-y-5">
+
+<section class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm"
+  data-en="Important: GlobalPay is an independent referral service. We are not affiliated with Wise, Remitly, Western Union or Ria. We do not hold your money. Payment goes directly to the licensed provider you choose. Check the final rate, fee and limits on the provider's website."
+  data-ur="اہم: گلوبل پے ایک آزاد ریفرل سروس ہے۔ ہم Wise، Remitly، Western Union یا Ria سے وابستہ نہیں ہیں۔ ہم آپ کے پیسے اپنے پاس نہیں رکھتے۔ ادائیگی براہِ راست آپ کے منتخب کردہ لائسنس یافتہ پروائیڈر کو جاتی ہے۔ حتمی ریٹ، فیس اور حدود پروائیڈر کی ویب سائٹ پر دیکھیں۔">
+  Important: GlobalPay is an independent referral service. We are not affiliated with Wise, Remitly, Western Union or Ria. We do not hold your money. Payment goes directly to the licensed provider you choose. Check the final rate, fee and limits on the provider's website.
+</section>
+
+<section class="bg-white rounded-2xl p-5 shadow">
+  <h1 class="text-2xl md:text-3xl font-black" data-en="Send money to Pakistan" data-ur="پاکستان پیسے بھیجیں">Send money to Pakistan</h1>
+  <p class="text-slate-500 mt-1 text-sm" data-en="Check an estimated rate, create your order, then pay through the provider you choose." data-ur="تخمینی ریٹ دیکھیں، آرڈر بنائیں، پھر اپنی پسند کے پروائیڈر سے ادائیگی کریں۔">Check an estimated rate, create your order, then pay through the provider you choose.</p>
+  <p class="mt-3 text-sm font-bold text-red-700 bg-red-50 rounded-lg p-2" data-en="We never ask for your OTP, password or bank login." data-ur="ہم آپ سے کبھی OTP، پاس ورڈ یا بینک لاگ اِن نہیں مانگتے۔">We never ask for your OTP, password or bank login.</p>
+</section>
+
+<section class="bg-white rounded-2xl p-5 shadow" id="calc">
+  <h2 class="font-bold text-lg" data-en="Rate calculator (estimate)" data-ur="ریٹ کیلکولیٹر (تخمینی)">Rate calculator (estimate)</h2>
+  <div class="flex flex-col sm:flex-row gap-2 sm:items-center mt-2">
+    <p id="liveRateText" aria-live="polite" class="flex-1 text-xs text-emerald-700 bg-emerald-50 p-2 rounded font-bold">Loading estimated rate...</p>
+    <button id="refreshRatesBtn" type="button" onclick="loadRates(true)" class="text-sm bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-2 rounded-lg">Refresh rate</button>
+  </div>
+  <div class="grid md:grid-cols-3 gap-3 mt-4">
+    <div><label for="fromCur" class="text-xs font-bold">You send from</label>
+      <select id="fromCur" onchange="calc()" class="w-full border rounded-lg p-3 mt-1">
+        <option value="GBP">UK - GBP</option><option value="USD">USA - USD</option><option value="AED">UAE - AED</option>
+        <option value="SAR">Saudi Arabia - SAR</option><option value="CAD">Canada - CAD</option><option value="AUD">Australia - AUD</option>
+      </select></div>
+    <div><label for="amount" class="text-xs font-bold">Amount you send</label>
+      <input id="amount" type="number" min="1" value="100" oninput="calc()" class="w-full border rounded-lg p-3 mt-1"></div>
+    <div class="bg-emerald-600 text-white rounded-lg p-3">
+      <div class="text-xs opacity-90">Receiver gets (estimate)</div>
+      <div id="result" class="text-2xl font-black">...</div>
+    </div>
+  </div>
+  <p class="text-xs text-slate-500 mt-2">This is a mid-market estimate. A provider's real rate is usually lower and fees are extra. Limits depend on the provider.</p>
+  <div class="grid md:grid-cols-2 gap-3 mt-3">
+    <div><label for="rName" class="text-xs font-bold">Receiver name</label>
+      <input id="rName" class="w-full border rounded-lg p-3 mt-1" placeholder="e.g. Muhammad Sami"></div>
+    <div><label for="payout" class="text-xs font-bold">Payout method</label>
+      <select id="payout" class="w-full border rounded-lg p-3 mt-1"><option>Bank account</option><option>Easypaisa wallet</option><option>JazzCash wallet</option><option>Cash pickup</option></select></div>
+  </div>
+  <button onclick="createOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl mt-4">Send order details on WhatsApp</button>
+  <p id="orderMsg" class="text-sm text-emerald-700 mt-2 text-center hidden">WhatsApp is opening. Send the message there and we will help you pick a provider.</p>
+  <p class="text-xs text-slate-500 mt-2 text-center">We do not hold money. You pay a licensed provider directly.</p>
+</section>
+
+<section class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg" data-en="Providers you can use" data-ur="پروائیڈرز جنہیں آپ استعمال کر سکتے ہیں">Providers you can use</h2>
+  <p class="text-xs text-slate-500 mt-1" data-en="We are not affiliated with these providers. Compare them and choose the one that suits you." data-ur="ہم ان پروائیڈرز سے وابستہ نہیں ہیں۔ ان کا موازنہ کریں اور اپنی پسند کا انتخاب کریں۔">We are not affiliated with these providers. Compare them and choose the one that suits you.</p>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3 text-center font-bold">
+    <a href="https://wise.com" target="_blank" rel="noopener" class="border rounded-xl p-3 hover:bg-slate-50">Wise<div class="text-xs font-normal text-slate-500">wise.com</div></a>
+    <a href="https://www.remitly.com" target="_blank" rel="noopener" class="border rounded-xl p-3 hover:bg-slate-50">Remitly<div class="text-xs font-normal text-slate-500">remitly.com</div></a>
+    <a href="https://www.westernunion.com" target="_blank" rel="noopener" class="border rounded-xl p-3 hover:bg-slate-50">Western Union<div class="text-xs font-normal text-slate-500">westernunion.com</div></a>
+    <a href="https://www.ria.com" target="_blank" rel="noopener" class="border rounded-xl p-3 hover:bg-slate-50">Ria<div class="text-xs font-normal text-slate-500">ria.com</div></a>
+  </div>
+</section>
+
+<section class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg" data-en="Track your transfer" data-ur="اپنی ٹرانسفر ٹریک کریں">Track your transfer</h2>
+  <p class="text-sm text-slate-600 mt-1" data-en="Track your transfer on the website or app of the provider you used. We cannot see a provider's internal status. Open your provider's site, sign in and find your transfer there." data-ur="اپنی ٹرانسفر اسی پروائیڈر کی ویب سائٹ یا ایپ پر ٹریک کریں جسے آپ نے استعمال کیا۔ ہم پروائیڈر کا اندرونی اسٹیٹس نہیں دیکھ سکتے۔ اپنے پروائیڈر کی سائٹ کھولیں، سائن اِن کریں اور وہاں اپنی ٹرانسفر دیکھیں۔">Track your transfer on the website or app of the provider you used. We cannot see a provider's internal status. Open your provider's site, sign in and find your transfer there.</p>
+</section>
+
+<section class="bg-slate-900 text-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg" data-en="Agent program - coming soon" data-ur="ایجنٹ پروگرام - جلد آ رہا ہے">Agent program - coming soon</h2>
+  <p class="text-sm text-slate-300 mt-1" data-en="We are still setting up with providers. Join the early access list and we will contact you when the program is ready. There is no commission promise at this stage." data-ur="ہم ابھی پروائیڈرز کے ساتھ انتظامات کر رہے ہیں۔ ابتدائی رسائی کی فہرست میں شامل ہوں، پروگرام تیار ہونے پر ہم آپ سے رابطہ کریں گے۔ اس مرحلے پر کمیشن کا کوئی وعدہ نہیں ہے۔">We are still setting up with providers. Join the early access list and we will contact you when the program is ready. There is no commission promise at this stage.</p>
+  <div class="grid md:grid-cols-3 gap-3 mt-4">
+    <input id="agentName" aria-label="Your name" class="text-black rounded-lg p-3" placeholder="Your name">
+    <input id="agentCity" aria-label="City" class="text-black rounded-lg p-3" placeholder="City">
+    <input id="agentPhone" aria-label="WhatsApp number" class="text-black rounded-lg p-3" placeholder="WhatsApp number">
+  </div>
+  <button onclick="becomeAgent()" class="w-full bg-emerald-500 hover:bg-emerald-600 font-bold py-3 rounded-xl mt-3">Join early access</button>
+  <p id="agentMsg" class="text-sm text-emerald-300 mt-2 hidden"></p>
+</section>
+
+<section id="about" class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg" data-en="About GlobalPay" data-ur="گلوبل پے کے بارے میں">About GlobalPay</h2>
+  <p class="text-sm text-slate-600 mt-2" data-en="GlobalPay is an independent informational and referral website. We help people sending money to Pakistan understand indicative exchange rates and compare external providers. We do not hold, send or receive money, and we are not a bank or money transfer provider." data-ur="گلوبل پے ایک آزاد معلوماتی اور ریفرل ویب سائٹ ہے۔ ہم پاکستان رقم بھیجنے والوں کو تخمینی ایکسچینج ریٹ سمجھنے اور بیرونی پرووائیڈرز کا موازنہ کرنے میں مدد دیتے ہیں۔ ہم رقم اپنے پاس نہیں رکھتے، نہ بھیجتے ہیں اور نہ وصول کرتے ہیں۔ ہم بینک یا منی ٹرانسفر پرووائیڈر نہیں ہیں۔">GlobalPay is an independent informational and referral website. We help people sending money to Pakistan understand indicative exchange rates and compare external providers. We do not hold, send or receive money, and we are not a bank or money transfer provider.</p>
+  <p class="text-sm text-slate-600 mt-3"><b>Email:</b> <a class="underline" href="mailto:hello.globalpay.pk@gmail.com">hello.globalpay.pk@gmail.com</a><br><b>WhatsApp:</b> 0304 0954148<br><b>Hours:</b> 9 AM - 11 PM (Pakistan time)</p>
+</section>
+
+<section class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg">FAQ</h2>
+  <div class="space-y-2 mt-3 text-sm">
+    <details class="border rounded-lg p-3"><summary class="font-bold cursor-pointer">How long does a transfer take?</summary><p class="mt-2 text-slate-600">It depends on the provider and payout method. Bank transfers often take 1-2 working days, wallets can be faster. The provider shows the final time before you pay.</p></details>
+    <details class="border rounded-lg p-3"><summary class="font-bold cursor-pointer">What does GlobalPay charge?</summary><p class="mt-2 text-slate-600">We do not charge a fee for our referral service. The provider you choose sets its own fee and shows it before you pay.</p></details>
+    <details class="border rounded-lg p-3"><summary class="font-bold cursor-pointer">Do you hold my money?</summary><p class="mt-2 text-slate-600">No. We do not hold money. Payment goes directly to the licensed provider you choose.</p></details>
+    <details class="border rounded-lg p-3"><summary class="font-bold cursor-pointer">Are you an official partner of Wise, Remitly, Western Union or Ria?</summary><p class="mt-2 text-slate-600">No. We are an independent referral service and are not affiliated with any provider.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg">Contact Us</h2>
+  <p class="text-sm text-slate-600 mt-2">For questions about this website or its referral information, contact us using the details below. Do not send passwords, OTPs, bank login details or sensitive financial information.</p>
+  <p class="text-sm text-slate-600 mt-3"><b>Email:</b> <a class="underline" href="mailto:hello.globalpay.pk@gmail.com">hello.globalpay.pk@gmail.com</a><br><b>WhatsApp:</b> <a class="underline" href="https://wa.me/923040954148" target="_blank" rel="noopener">0304 0954148</a></p>
+</section>
+
+<section id="privacy" class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg">Privacy Policy</h2>
+  <p class="text-xs text-slate-600 mt-2 leading-relaxed">We only receive the details you choose to send us, such as your name, the receiver's name, the payout method, the amount and your WhatsApp number. We use them to help you prepare your order and to reply to you. We do not sell your data. We never ask for passwords, OTPs or bank logins. To ask us to delete your data, email hello.globalpay.pk@gmail.com.</p>
+</section>
+
+<section id="terms" class="bg-white rounded-2xl p-5 shadow">
+  <h2 class="font-bold text-lg">Terms of Use</h2>
+  <p class="text-xs text-slate-600 mt-2 leading-relaxed">GlobalPay is a referral service. We do not hold, send or receive money. Transfers are made by the provider you choose and are covered by that provider's terms. Rates shown here are estimates and may differ from the final rate. Fees and limits are set by the provider. We do not guarantee any rate, delivery time or outcome. By using this site you accept these terms.</p>
+</section>
+
+<footer class="bg-slate-900 text-slate-200 rounded-2xl p-5 text-sm pb-20">
+  <div class="font-bold text-lg text-white">GlobalPay</div>
+  <p class="text-xs text-slate-300 mt-1">Independent informational and referral service. We do not process or hold money.</p>
+  <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-3 mt-4">
+    <a href="#about" class="underline">About Us</a>
+    <a href="#contact" class="underline">Contact Us</a>
+    <a href="#privacy" class="underline">Privacy Policy</a>
+    <a href="#terms" class="underline">Terms &amp; Conditions</a>
+  </nav>
+  <p class="text-xs text-slate-400 mt-4">Email: <a class="underline" href="mailto:hello.globalpay.pk@gmail.com">hello.globalpay.pk@gmail.com</a></p>
+  <p class="text-xs text-slate-400 mt-2">© <span id="copyrightYear"></span> GlobalPay. All rights reserved.</p>
+</footer>
+</main>
+
+<button onclick="toggleChat()" aria-label="Open chat" class="fixed bottom-4 right-4 bg-emerald-600 text-white w-14 h-14 rounded-full shadow-lg text-2xl z-50">💬</button>
+<div id="chatBox" class="hidden fixed bottom-20 right-4 w-80 max-w-[90vw] bg-white rounded-2xl shadow-2xl border z-50 overflow-hidden">
+  <div class="bg-emerald-700 text-white p-3 font-bold flex justify-between"><span>GlobalPay Assistant</span><button onclick="toggleChat()" aria-label="Close chat">✕</button></div>
+  <div id="chatMsgs" class="p-3 h-64 overflow-y-auto text-sm space-y-2"></div>
+  <div class="flex border-t">
+    <input id="chatInput" class="flex-1 p-3 outline-none" placeholder="Type your question" onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()" class="bg-emerald-600 text-white px-4 font-bold">Send</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+const WA = '923040954148';
+const rates = {GBP:355, USD:280, AED:76, SAR:75, CAD:200, AUD:182}; // rough offline estimates, replaced by live data when available
+
+function setLang(l){
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.getElementById('btn-ur').classList.toggle('active', l==='ur');
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-ur]').forEach(el=>{
+    el.textContent = l==='ur' ? el.dataset.ur : el.dataset.en;
+    el.dir = l==='ur' ? 'rtl' : 'ltr';
+  });
+}
+
+function calc(){
+  const cur = document.getElementById('fromCur').value;
+  const amt = parseFloat(document.getElementById('amount').value) || 0;
+  document.getElementById('result').textContent = '≈ ' + Math.round(amt * rates[cur]).toLocaleString() + ' PKR';
+}
+
+let rateLoaded = false;
+let rateLoading = false;
+
+async function loadRates(manual = false){
+  if (rateLoading) return;
+  rateLoading = true;
+
+  const label = document.getElementById('liveRateText');
+  const button = document.getElementById('refreshRatesBtn');
+  if (manual) label.textContent = 'Refreshing live estimated rates...';
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Updating...';
+    button.classList.add('opacity-60');
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    let response;
+    try {
+      response = await fetch('https://open.er-api.com/v6/latest/USD', {
+        cache: 'no-store',
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (!response.ok) throw new Error('Rate service unavailable');
+    const data = await response.json();
+    if (!data.rates || !Number.isFinite(Number(data.rates.PKR))) {
+      throw new Error('Invalid rate data');
+    }
+
+    const usdToPkr = Number(data.rates.PKR);
+    const currencies = ['GBP', 'AED', 'SAR', 'CAD', 'AUD'];
+
+    rates.USD = usdToPkr;
+    currencies.forEach(currency => {
+      const currencyPerUsd = Number(data.rates[currency]);
+      if (Number.isFinite(currencyPerUsd) && currencyPerUsd > 0) {
+        rates[currency] = usdToPkr / currencyPerUsd;
+      }
+    });
+
+    rateLoaded = true;
+    const sourceUpdated = data.time_last_update_utc
+      ? new Date(data.time_last_update_utc).toLocaleString()
+      : 'not provided';
+    const checkedAt = new Date().toLocaleString();
+
+    label.textContent =
+      'Live estimated rates updated. 1 USD ≈ ' + usdToPkr.toFixed(2) +
+      ' PKR | Source date: ' + sourceUpdated +
+      ' | Checked: ' + checkedAt +
+      ' | Auto-refresh: every 30 minutes. Provider rates and fees may differ.';
+
+    calc();
+  } catch (error) {
+    label.textContent = rateLoaded
+      ? 'Live update failed. Showing the last successfully loaded estimate. Please check the provider for its final rate.'
+      : 'Live rates are unavailable right now. Showing approximate fallback estimates. Please check the provider for its final rate.';
+    calc();
+  } finally {
+    rateLoading = false;
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Refresh rate';
+      button.classList.remove('opacity-60');
+    }
+  }
+}
+
+// Fetch rates as soon as the page opens, then refresh every 30 minutes.
+loadRates();
+setInterval(() => loadRates(), 30 * 60 * 1000);
+
+// Refresh when a visitor returns to the browser tab after it was hidden.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') loadRates();
+});
+
+function createOrder(){
+  const amt = document.getElementById('amount').value;
+  const cur = document.getElementById('fromCur').value;
+  const name = document.getElementById('rName').value.trim() || 'Not provided';
+  const payout = document.getElementById('payout').value;
+  const est = document.getElementById('result').textContent;
+  const ref = 'GP-' + Math.floor(100000 + Math.random() * 900000);
+  const msg = 'Assalam-o-Alaikum GlobalPay,\nNew referral request\nRef: ' + ref + '\nSend: ' + amt + ' ' + cur + '\nEstimated receiver gets: ' + est + '\nReceiver: ' + name + '\nPayout: ' + payout + '\nPlease help me choose a provider.';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+  document.getElementById('orderMsg').classList.remove('hidden');
+}
+
+function becomeAgent(){
+  const n = document.getElementById('agentName').value.trim();
+  const c = document.getElementById('agentCity').value.trim();
+  const p = document.getElementById('agentPhone').value.trim();
+  const out = document.getElementById('agentMsg');
+  out.classList.remove('hidden');
+  if(!n || !p){ out.textContent = 'Please enter your name and WhatsApp number.'; return; }
+  const msg = 'Agent early access request\nName: ' + n + '\nCity: ' + c + '\nWhatsApp: ' + p;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+  out.textContent = 'WhatsApp is opening. Send the message there to join the early access list.';
+}
+
+function addMsg(text, mine, withLink){
+  const box = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  div.className = mine ? 'bg-emerald-50 p-2 rounded-lg ml-8 text-right' : 'bg-slate-100 p-2 rounded-lg mr-4';
+  div.textContent = text;
+  if(withLink){
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/' + WA; a.target = '_blank'; a.rel = 'noopener';
+    a.className = 'block text-emerald-700 font-bold underline mt-1';
+    a.textContent = 'Chat on WhatsApp';
+    div.appendChild(a);
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function toggleChat(){ document.getElementById('chatBox').classList.toggle('hidden'); }
+
+function sendChat(){
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if(!q) return;
+  addMsg(q, true);
+  inp.value = '';
+  const s = q.toLowerCase();
+  let ans, link = false;
+  if(s.includes('rate')) ans = 'The calculator shows an estimate. The final rate is on the provider\'s website.';
+  else if(s.includes('fee')) ans = 'We charge no fee for our referral service. The provider sets its own fee and shows it before you pay.';
+  else if(s.includes('track')) ans = 'Track your transfer on the website or app of the provider you used.';
+  else if(s.includes('agent')) ans = 'The agent program is coming soon. You can join the early access list on this page.';
+  else if(s.includes('partner') || s.includes('affiliat') || s.includes('official')) ans = 'We are an independent referral service and are not affiliated with any provider.';
+  else if(s.includes('safe') || s.includes('money')) ans = 'We do not hold money. Payment goes directly to the licensed provider you choose.';
+  else { ans = 'I cannot answer that here. Please ask on WhatsApp.'; link = true; }
+  setTimeout(()=>addMsg(ans, false, link), 300);
+}
+
+addMsg('Hello! Ask me about rates, fees, providers, tracking or the agent program.', false);
+calc();
+</script>
+</body>
+</html>
